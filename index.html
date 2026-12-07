@@ -29,7 +29,7 @@
         <a class="mobile-pill" href="#setup-v2rayn">3. 配置节点</a>
         <a class="mobile-pill" href="#ping0-check">4. 检测纯净度</a>
         <a class="mobile-pill" href="#google-login">5. 登谷歌与 2FA</a>
-        <a class="mobile-pill" href="#antigravity-auth">6. 反重力/过人脸/改区</a>
+        <a class="mobile-pill" href="#antigravity-auth">6. 反重力与过人脸</a>
         <a class="mobile-pill" href="#mobile-proxy">7. 手机端节点</a>
         <a class="mobile-pill" href="#risk-troubleshoot">8. 扫码/报错/申诉</a>
         <a class="mobile-pill" href="#daily-usage">9. 改中文与查额度</a>
@@ -52,7 +52,7 @@
           <li><a class="toc-link" href="#setup-v2rayn">三、配置静态住宅节点</a></li>
           <li><a class="toc-link" href="#ping0-check">四、检测 IP 纯净度</a></li>
           <li><a class="toc-link" href="#google-login">五、先登网页谷歌邮箱</a></li>
-          <li><a class="toc-link" href="#antigravity-auth">六、再登 Antigravity 与过人脸/改区</a></li>
+          <li><a class="toc-link" href="#antigravity-auth">六、再登 Antigravity 与过人脸</a></li>
           <li><a class="toc-link" href="#mobile-proxy">七、手机端软件配置</a></li>
           <li><a class="toc-link" href="#risk-troubleshoot">八、强制扫码/Gemini 报错/申诉</a></li>
           <li><a class="toc-link" href="#daily-usage">九、日常防封/改中文/查有效期</a></li>
@@ -80,7 +80,7 @@
     <main class="doc-main">
       <div class="doc-hero">
         <h1 class="doc-title">谷歌账号及反重力登录使用教程</h1>
-        <p class="doc-subtitle">从静态住宅 IP 准备、电脑与手机代理配置，到网页谷歌邮箱登录与 2FA 两步验证，再到 Antigravity 授权、过人脸、改归属地、特殊风控排查与 7 天后安全加固的完整操作指南。</p>
+        <p class="doc-subtitle">从静态住宅 IP 准备、电脑与手机代理配置，到网页谷歌邮箱登录与 2FA 两步验证，再到 Antigravity 授权、过人脸、特殊风控排查与 7 天后安全加固的完整操作指南。</p>
         <p class="hero-origin">本教程由淘宝店铺「AI 研究所」（官方直充，支持开票）整理维护，<a href="#shop-card">进店查看同款账号、续费，或加微信 <code>xsycyw</code> 联系售后与业务合作</a>。</p>
         <div class="hero-actions">
           <a class="btn-link primary" href="#before-login">从头按步骤操作</a>
@@ -145,7 +145,6 @@
           <p class="quick-jump-title">遇到以下情况，点对应按钮直接跳到处理步骤：</p>
           <div class="quick-jump-links">
             <a class="quick-jump-pill" href="#selfie-verify">Antigravity 过人脸（3 步）</a>
-            <a class="quick-jump-pill" href="#region-fix">提示地区 / 模型不可用</a>
             <a class="quick-jump-pill" href="#scan-qr-fix">强制短信 / 扫码验证（4 招）</a>
             <a class="quick-jump-pill" href="#gemini-errors">Gemini 报错 / 无法验证此设备</a>
             <a class="quick-jump-pill" href="#account-appeal">停用找回 / 申诉模板</a>
@@ -587,7 +586,7 @@
       </section>
 
       <section class="doc-section" id="antigravity-auth">
-        <h2>六、再登录 Antigravity 客户端（授权、过人脸与地区更正）</h2>
+        <h2>六、再登录 Antigravity 客户端（授权与 3 步过人脸）</h2>
         <ol>
           <li><strong>前提确认</strong>：无论老手还是新手，请确保已先在电脑浏览器通过 <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">https://mail.google.com/</a> 成功登录谷歌账号并打开收件箱，<strong>切勿跳过谷歌邮箱直接登反重力客户端</strong>；</li>
           <li>确认 <code>v2rayN</code> 已开启 <code>自动配置系统代理</code>（推荐同时开启 <code>全局</code> 路由与 <code>启用 Tun</code>）；</li>
@@ -637,7 +636,7 @@
           <p>从 Antigravity 跳转浏览器授权并自动跳回客户端的全程，请保持 <code>v2rayN</code>（自动配置系统代理 + 全局 + 启用 Tun）处于开启状态；若网页授权过程中再次弹出谷歌两步验证，同样点左下角「<strong>试试其他方式</strong>」→ 选「<strong>Google 身份验证器</strong>」→ 用 <a href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a> 提取 6 位验证码填入即可。</p>
         </div>
 
-        <h3 id="selfie-verify">1. 登录触发人脸验证（3 步快速通过）</h3>
+        <h3 id="selfie-verify">登录触发人脸验证（3 步快速通过）</h3>
         <div class="callout warn">
           <div class="callout-title">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -701,54 +700,6 @@
           <li><strong>隐私与免费说明</strong>：Google 的 PrivateID 自拍验证<strong>完全免费</strong>，仅回传年龄是否达标的结果，验证完成后影像会立即删除、不会保存在账号中（切勿轻信任何付费代过）；</li>
           <li><strong>失败勿连刷</strong>：若自拍失败请勿连续反复重试，避免加重风控，可换光线充足的环境稍后再试。</li>
         </ul>
-
-        <h3 id="region-fix">2. 提示地区不可用 / 模型不可用（查看与更正账号归属地）</h3>
-        <p>若登录 Antigravity 时报错 <code>Eligibility check failed: Your current account is not eligible for Antigravity, because it is not currently available in your location.</code>，或已切换美国节点但客户端内模型仍提示地区不可用，通常是因为 <strong>Google 账号自身关联的国家/地区（Country version）</strong> 落在不支持区域（此时仅切换代理节点 IP 无法解决），按以下两步查看并更正：</p>
-
-        <div class="link-card">
-          <div class="link-card-main">
-            <span class="link-card-label">第一步：查看账号当前归属地（Country version）</span>
-            <a class="link-card-url" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">https://policies.google.com/terms</a>
-          </div>
-          <button type="button" class="copy-btn" data-copy="https://policies.google.com/terms">
-            <span class="copy-label">复制网址</span>
-          </button>
-        </div>
-        <ol>
-          <li>先确认浏览器右上角已登录该目标 Google 账号，再打开 <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">https://policies.google.com/terms</a>，查看页面中 <code>Country version</code> 一行显示的国家/地区（如显示 Myanmar、中国、香港等不支持地区，继续第二步）：</li>
-        </ol>
-        <figure class="tutorial-figure">
-          <button type="button" class="figure-btn" aria-label="点击放大查看 Google Terms Country version 归属地图">
-            <img src="./images/ref_09.webp" alt="在 Google 服务条款页面查看账号当前关联的 Country version" loading="lazy">
-          </button>
-          <figcaption>
-            <span class="cap-text">核对 Country version 显示的国家/地区版本是否落在支持区域</span>
-            <span class="zoom-hint">点击图片放大</span>
-          </figcaption>
-        </figure>
-
-        <div class="link-card">
-          <div class="link-card-main">
-            <span class="link-card-label">第二步：提交官方账号归属地更正表单（改至美国）</span>
-            <a class="link-card-url" href="https://policies.google.com/country-association-form" target="_blank" rel="noopener noreferrer">https://policies.google.com/country-association-form</a>
-          </div>
-          <button type="button" class="copy-btn" data-copy="https://policies.google.com/country-association-form">
-            <span class="copy-label">复制网址</span>
-          </button>
-        </div>
-        <ol start="2">
-          <li>使用同一个 Google 账号打开 <a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener noreferrer">https://policies.google.com/country-association-form</a>，地区选择 <code>United States</code>（子地区可任选如 <code>Oregon</code>），勾选合理居住原因后点 <code>Submit</code> 提交（<strong>切勿勾选「经常使用 VPN / I frequently use a Virtual Private Network」选项</strong>）。</li>
-          <li>提交后通常 <strong>半小时至 24 小时</strong> 内会收到 Google 审核通过邮件；收到邮件后回到服务条款页确认已更新为美国，并彻底重启 Antigravity 即可正常使用（下图仅为填写示例）：</li>
-        </ol>
-        <figure class="tutorial-figure">
-          <button type="button" class="figure-btn" aria-label="点击放大查看更正账号地区表单填法示例图">
-            <img src="./images/ref_10.webp" alt="在 Google 地区关联表单选择 United States 并提交审核示例" loading="lazy">
-          </button>
-          <figcaption>
-            <span class="cap-text">选择 United States 与合理原因后点 Submit 提交（切勿勾选使用 VPN 选项）</span>
-            <span class="zoom-hint">点击图片放大</span>
-          </figcaption>
-        </figure>
       </section>
 
       <section class="doc-section" id="mobile-proxy">
@@ -1359,9 +1310,9 @@
                 <td>① 点 <code>Verify</code>（或在已登录浏览器直开 <code>https://myaccount.google.com/age-verification?p=2&amp;avl=1&amp;utm_source=p2</code>）→ ② <strong>不选第 1 项</strong>，选第 2 项「使用您的手机自拍 / <code>Take a selfie with your phone</code>」→ ③ <strong>手机挂与电脑同一节点</strong>扫码点头摇头 → <strong>彻底关闭反重力与浏览器后重开登录</strong></td>
               </tr>
               <tr data-faq-row>
-                <td><code>Eligibility check failed</code> / <code>not currently available in your location</code> / <code>Country version</code> / 所在国家或地区不支持</td>
-                <td>Gemini / Antigravity 地区受限或账号自身归属地不在支持区</td>
-                <td>① 先切美/台/新/英/澳等支持节点；② 若挂美国节点仍报错，打开 <code>https://policies.google.com/terms</code> 核对 <code>Country version</code>，并在 <code>https://policies.google.com/country-association-form</code> 提交改区至 <code>United States</code>（勿勾使用 VPN），审核通过后重启客户端</td>
+                <td>Gemini 提示「所在国家或地区不支持」</td>
+                <td>当前代理节点地区不在 Gemini 支持范围内</td>
+                <td>切换至美国、台湾、新加坡、英国、澳大利亚或越南等支持的代理节点后刷新即可（完整名单见第九章）</td>
               </tr>
               <tr data-faq-row>
                 <td><code>验证您的身份</code> / <code>Receive an SMS code</code> / <code>+86</code> / <code>使用您的手机扫描二维码</code> / <code>g.co/verify</code> / 发送验证短信</td>
