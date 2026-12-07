@@ -156,4 +156,37 @@
       obs.observe(sec);
     });
   }
+
+  // 4. Live FAQ lookup filter
+  var faqInputs = Array.prototype.slice.call(document.querySelectorAll("[data-faq-filter]"));
+  faqInputs.forEach(function (input) {
+    var tableId = input.getAttribute("data-faq-filter");
+    var table = tableId ? document.getElementById(tableId) : null;
+    if (!table || !table.tBodies || !table.tBodies.length) return;
+    var tbody = table.tBodies[0];
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-faq-row]"));
+    var emptyRow = tbody.querySelector("tr[data-faq-empty]");
+    var metaEl = document.querySelector('[data-faq-meta="' + tableId + '"]');
+
+    function applyFilter() {
+      var q = (input.value || "").trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var matched = !q || (tr.textContent || "").toLowerCase().indexOf(q) !== -1;
+        tr.classList.toggle("faq-row-hidden", !matched);
+        if (matched) shown++;
+      });
+      if (emptyRow) {
+        emptyRow.classList.toggle("faq-row-hidden", shown > 0);
+      }
+      if (metaEl) {
+        metaEl.textContent = q
+          ? "匹配 " + shown + " / " + rows.length + " 项"
+          : "共 " + rows.length + " 项高频问题";
+      }
+    }
+
+    input.addEventListener("input", applyFilter);
+    applyFilter();
+  });
 })();

@@ -1048,6 +1048,197 @@ tr:last-child td {
   color: var(--success-ink);
 }
 
+/* Two-Column Reference Figure Grid */
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+
+.figure-grid .tutorial-figure {
+  margin: 0;
+}
+
+/* Quick Jump Pills */
+.quick-jump-box {
+  margin: 18px 0 22px;
+  padding: 16px 18px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.quick-jump-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.quick-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-body);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.quick-jump-pill:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* Accordion Steps (7-Day Security Settings) */
+.guide-details {
+  margin: 14px 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.guide-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-ink);
+  background-color: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-details summary::after {
+  content: "展开图解";
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.guide-details[open] summary {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.guide-details[open] summary::after {
+  content: "收起";
+  color: var(--text-muted);
+}
+
+.guide-details-body {
+  padding: 16px 18px;
+}
+
+.guide-details-body > :first-child {
+  margin-top: 0;
+}
+
+.guide-details-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Copyable Appeal Letter Box */
+.copy-template-box {
+  margin: 14px 0 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+}
+
+.copy-template-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.copy-template-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.template-text {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Inline Copy Action Row */
+.inline-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Live Search Filter Bar Above Lookup Table */
+.faq-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 16px;
+}
+
+.faq-search-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.4;
+  transition: border-color 0.15s ease;
+}
+
+.faq-search-input:focus {
+  outline: 2px solid var(--accent-soft-border);
+  border-color: var(--accent-primary);
+}
+
+.faq-search-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.faq-row-hidden {
+  display: none;
+}
+
 /* Tablet & Mobile Adaptation */
 @media (max-width: 1023px) {
   .mobile-nav-strip {
@@ -1079,6 +1270,12 @@ tr:last-child td {
 
   h3 {
     font-size: 17px;
+  }
+}
+
+@media (max-width: 720px) {
+  .figure-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
