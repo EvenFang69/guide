@@ -41,9 +41,17 @@
   --pill-muted-ink: #475569;
   --pill-muted-border: #CBD5E1;
 
+  --shop-accent: #C2410C;
+  --shop-accent-hover: #9A3412;
+  --shop-soft-bg: #FFF7ED;
+  --shop-soft-border: #FED7AA;
+  --shop-soft-ink: #9A3412;
+
   --overlay-backdrop: rgba(24, 24, 27, 0.88);
   --shadow-card: 0 1px 3px rgba(24, 24, 27, 0.05);
   --shadow-fig: 0 2px 8px rgba(24, 24, 27, 0.06);
+
+  --watermark-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='220' viewBox='0 0 340 220'%3E%3Cg transform='rotate(-24 170 110)' fill='%2318181B' font-family='PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif'%3E%3Ctext x='28' y='92' font-size='16' font-weight='600' fill-opacity='0.045'%3EAI %E7%A0%94%E7%A9%B6%E6%89%80%3C/text%3E%3Ctext x='136' y='168' font-size='13' font-weight='500' fill-opacity='0.038'%3E%E6%B7%98%E5%AE%9D%E6%90%9C%EF%BC%9AAI %E7%A0%94%E7%A9%B6%E6%89%80%3C/text%3E%3C/g%3E%3C/svg%3E");
 
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -75,6 +83,17 @@ body {
   font-size: 16px;
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Faint full-page diagonal ownership watermark */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background-image: var(--watermark-svg);
+  background-repeat: repeat;
 }
 
 img {
@@ -241,15 +260,57 @@ a {
   align-items: start;
 }
 
-/* Sticky Left Sidebar (Desktop) */
-.sidebar-toc {
+/* Sticky Left Sidebar Column (Desktop) */
+.sidebar-column {
   position: sticky;
   top: 78px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar-toc,
+.sidebar-shop {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
   padding: 16px 14px;
   box-shadow: var(--shadow-card);
+}
+
+.sidebar-shop-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+.sidebar-shop-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sidebar-shop-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-shop-actions .copy-btn,
+.sidebar-shop-actions .btn-link,
+.sidebar-shop-actions .shop-btn-primary {
+  width: 100%;
+  justify-content: center;
+  padding: 9px 12px;
+}
+
+.sidebar-shop-qr-link {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .toc-title {
@@ -317,6 +378,12 @@ a {
 .doc-subtitle {
   margin: 0;
   font-size: 16px;
+  color: var(--text-muted);
+}
+
+.hero-origin {
+  margin: 10px 0 0;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
@@ -862,6 +929,125 @@ tr:last-child td {
   text-align: center;
 }
 
+/* Official Taobao Shop Referral Showcase Card */
+.shop-showcase {
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px 24px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.shop-poster-wrap {
+  min-width: 0;
+}
+
+.shop-poster-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.shop-poster-btn img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.shop-poster-btn:hover img {
+  transform: scale(1.01);
+}
+
+.shop-poster-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.shop-info {
+  min-width: 0;
+}
+
+.shop-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-ink);
+}
+
+.shop-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.shop-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background-color: var(--shop-soft-bg);
+  color: var(--shop-soft-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.shop-steps {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--text-body);
+}
+
+.shop-steps li {
+  margin-bottom: 5px;
+}
+
+.shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shop-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--shop-accent);
+  background-color: var(--shop-accent);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.shop-btn-primary:hover {
+  background-color: var(--shop-accent-hover);
+  border-color: var(--shop-accent-hover);
+}
+
+.shop-btn-primary.is-copied {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-ink);
+}
+
 /* Tablet & Mobile Adaptation */
 @media (max-width: 1023px) {
   .mobile-nav-strip {
@@ -874,7 +1060,7 @@ tr:last-child td {
     gap: 16px;
   }
 
-  .sidebar-toc {
+  .sidebar-column {
     display: none;
   }
 
@@ -893,6 +1079,19 @@ tr:last-child td {
 
   h3 {
     font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px;
+    gap: 16px;
+  }
+
+  .shop-poster-wrap {
+    max-width: 220px;
+    margin: 0 auto;
   }
 }
 

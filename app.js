@@ -88,13 +88,18 @@
   }
 
   document.addEventListener("click", function (e) {
-    var figBtn = e.target.closest(".figure-btn");
+    var figBtn = e.target.closest(".figure-btn, .shop-poster-btn");
     if (figBtn) {
       var img = figBtn.querySelector("img");
       var fig = figBtn.closest("figure");
       var capEl = fig && fig.querySelector(".cap-text");
+      var customCap = figBtn.getAttribute("data-caption");
       if (img) {
-        openLightbox(img.currentSrc || img.src, img.alt, capEl ? capEl.textContent : img.alt);
+        openLightbox(
+          img.currentSrc || img.src,
+          img.alt,
+          customCap || (capEl ? capEl.textContent : img.alt)
+        );
       }
       return;
     }
