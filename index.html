@@ -42,7 +42,7 @@
       <aside class="sidebar-toc" aria-label="本页目录">
         <p class="toc-title">教程目录</p>
         <ul class="toc-list">
-          <li><a class="toc-link" href="#before-login">登录红线与发货格式</a></li>
+          <li><a class="toc-link" href="#before-login">登录红线与发货说明</a></li>
           <li><a class="toc-link" href="#overview">操作全流程一览</a></li>
           <li><a class="toc-link" href="#buy-ip">一、购买静态住宅 IP</a></li>
           <li><a class="toc-link" href="#download-v2rayn">二、下载并运行 v2rayN</a></li>
@@ -105,19 +105,17 @@
         </div>
 
         <div class="delivery-format-box">
-          <p class="delivery-format-label">发货格式与登录所需字段说明</p>
-          <div class="format-pills" aria-label="发货信息结构">
-            <span class="format-pill is-needed">邮箱</span>
+          <p class="delivery-format-label">发货内容说明（邮箱和密码必有，其余项随机分配）</p>
+          <div class="format-pills" aria-label="发货信息字段说明">
+            <span class="format-pill is-needed">邮箱（必含）</span>
             <span class="format-sep">—</span>
-            <span class="format-pill is-needed">密码</span>
+            <span class="format-pill is-needed">密码（必含）</span>
             <span class="format-sep">—</span>
-            <span class="format-pill">辅助邮箱</span>
-            <span class="format-sep">—</span>
-            <span class="format-pill is-needed">2FA 密钥</span>
-            <span class="format-sep">—</span>
-            <span class="format-pill">RT 凭据</span>
+            <span class="format-pill">2FA 密钥（随机）</span>
+            <span class="format-sep">/</span>
+            <span class="format-pill">辅助邮箱等（随机）</span>
           </div>
-          <p class="format-note">按账号方式正常登录时，<strong>只需用到绿色标注的 3 项：邮箱、密码、2FA 密钥</strong>；其中的「辅助邮箱」和「RT 凭据」平时无需填写，自己留存备份即可。</p>
+          <p class="format-note"><strong>邮箱和密码每一单都会提供</strong>；后面的 <strong>2FA 密钥、辅助邮箱</strong> 等附加项属于<strong>按批次随机分配</strong>，<strong>并不是每一单都固定带齐所有项</strong>（常见一般为「邮箱 + 密码 + 2FA 密钥」，部分批次为「邮箱 + 密码 + 辅助邮箱」）。请以您实际收到的发货内容为准：附带 2FA 密钥且登录触发两步验证时，按下方步骤去 <code>2fa.fun</code> 取码即可；未附带某项额外字段属于正常随机分配，并非漏发；若末尾偶尔带有其他附加信息，常规网页登录无需使用，忽略留存即可。</p>
         </div>
       </section>
 
@@ -453,7 +451,7 @@
         <h3>1. 输入发货信息中的邮箱与密码</h3>
         <p>确认第四章 <code>ping0.cc</code> 检测结果正常后，在同一个电脑浏览器中访问上方网页版谷歌邮箱 <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">https://mail.google.com/</a>（若未自动跳转到登录框，也可打开 <a href="https://accounts.google.com/" target="_blank" rel="noopener noreferrer">https://accounts.google.com/</a>）：</p>
         <ol>
-          <li>对照发货信息（<code>邮箱—密码—辅助邮箱—2FA密钥—RT凭据</code>），先输入<strong>邮箱账号</strong>，点击「<strong>下一步</strong>」；</li>
+          <li>对照您收到的发货信息，先输入<strong>邮箱账号</strong>，点击「<strong>下一步</strong>」；</li>
           <li>接着输入<strong>密码</strong>，再次点击「<strong>下一步</strong>」。</li>
         </ol>
         <figure class="tutorial-figure">
@@ -467,7 +465,7 @@
         </figure>
 
         <h3>2. 切换至「从 Google 身份验证器应用获取验证码」（重点必看）</h3>
-        <p>输入密码后，如果出现「获取验证码以进行登录（提示在新窗口前往 g.co/...）」或通行密钥 / 旧设备确认界面，<strong>不要在该输入框直接填 2FA 验证码</strong>，按以下两步切换：</p>
+        <p>输入密码后，如果出现「获取验证码以进行登录（提示在新窗口前往 g.co/...）」或通行密钥 / 旧设备确认界面，<strong>不要在该输入框直接填 2FA 验证码</strong>，按以下两步切换：（若输完密码已直接进入谷歌邮箱收件箱，或您的发货内容不含 2FA 密钥且未触发两步验证，则无需操作以下 2FA 步骤。）</p>
         <ol>
           <li><span class="tag-bad">不要填码</span> 点击输入框下方蓝字「<strong>试试其他方式</strong>」（英文为 <code>Try another way</code>；部分界面显示「试试其他方法」或「换一个方式试试」）；</li>
           <li><span class="tag-good">必选此项</span> 在弹出的列表里，点击选择「<strong>从 Google 身份验证器应用获取验证码</strong>」（Google Authenticator）。</li>
@@ -503,7 +501,7 @@
         </div>
 
         <ol>
-          <li>复制发货信息中的 <strong>2FA 密钥</strong>（字母数字组合，注意不要带多余空格或横线）；</li>
+          <li>复制发货信息中的 <strong>2FA 密钥</strong>（仅发货含 2FA 密钥且触发两步验证时使用，注意首尾不要带多余空格或横线）；</li>
           <li>打开 <a href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a> 将密钥粘贴进输入框，点击「<strong>获取验证码</strong>」；</li>
           <li>下方会立即生成 <strong>6 位动态验证码</strong>（每 30 秒刷新一次，趁倒计时充足时复制这 6 位数字）。</li>
         </ol>

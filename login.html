@@ -23,7 +23,7 @@
     </div>
     <div class="mobile-nav-strip" aria-label="步骤快捷跳转">
       <div class="mobile-nav-scroll">
-        <a class="mobile-pill" href="#format">红线与格式</a>
+        <a class="mobile-pill" href="#format">红线与说明</a>
         <a class="mobile-pill" href="#step-1">1. 先登谷歌邮箱</a>
         <a class="mobile-pill" href="#step-2">2. 切验证器</a>
         <a class="mobile-pill" href="#step-3">3. 2FA 取码</a>
@@ -40,7 +40,7 @@
       <aside class="sidebar-toc" aria-label="本页目录">
         <p class="toc-title">速通目录</p>
         <ul class="toc-list">
-          <li><a class="toc-link" href="#format">登录顺序铁律与格式</a></li>
+          <li><a class="toc-link" href="#format">登录顺序铁律与发货说明</a></li>
           <li><a class="toc-link" href="#step-1">一、先登网页谷歌邮箱</a></li>
           <li><a class="toc-link" href="#step-2">二、切换 Google 身份验证器</a></li>
           <li><a class="toc-link" href="#step-3">三、2fa.fun 提取 6 位码</a></li>
@@ -92,19 +92,17 @@
         </div>
 
         <div class="delivery-format-box">
-          <p class="delivery-format-label">发货格式与登录所需字段</p>
-          <div class="format-pills" aria-label="发货信息字段">
-            <span class="format-pill is-needed">邮箱</span>
+          <p class="delivery-format-label">发货内容说明（邮箱和密码必有，其余项随机分配）</p>
+          <div class="format-pills" aria-label="发货信息字段说明">
+            <span class="format-pill is-needed">邮箱（必含）</span>
             <span class="format-sep">—</span>
-            <span class="format-pill is-needed">密码</span>
+            <span class="format-pill is-needed">密码（必含）</span>
             <span class="format-sep">—</span>
-            <span class="format-pill">辅助邮箱</span>
-            <span class="format-sep">—</span>
-            <span class="format-pill is-needed">2FA 密钥</span>
-            <span class="format-sep">—</span>
-            <span class="format-pill">RT 凭据</span>
+            <span class="format-pill">2FA 密钥（随机）</span>
+            <span class="format-sep">/</span>
+            <span class="format-pill">辅助邮箱等（随机）</span>
           </div>
-          <p class="format-note">账号方式登录<strong>只需用到绿色标注的 3 项：邮箱、密码、2FA 密钥</strong>。辅助邮箱与 RT 凭据登录过程不需要填写，自行保存备份即可。</p>
+          <p class="format-note"><strong>邮箱和密码每一单都会提供</strong>；后面的 <strong>2FA 密钥、辅助邮箱</strong> 等附加项属于<strong>按批次随机分配</strong>，<strong>并不是每一单都固定带齐所有项</strong>（常见一般为「邮箱 + 密码 + 2FA 密钥」，部分批次为「邮箱 + 密码 + 辅助邮箱」）。请以您实际收到的发货内容为准：附带 2FA 密钥且登录触发两步验证时，按下方步骤去 <code>2fa.fun</code> 取码即可；未附带某项额外字段属于正常随机分配，并非漏发；若末尾偶尔带有其他附加信息，常规网页登录无需使用，忽略留存即可。</p>
         </div>
       </section>
 
@@ -137,7 +135,7 @@
 
       <section class="doc-section" id="step-2">
         <h2>第二步：切换至「Google 身份验证器」（别填错框）</h2>
-        <p>输完密码后，系统往往先弹出「获取验证码以进行登录（提示去 <code>g.co/...</code> 新窗口）」或通行密钥页面：</p>
+        <p>输完密码后，系统往往先弹出「获取验证码以进行登录（提示去 <code>g.co/...</code> 新窗口）」或通行密钥页面（若输完密码直接进入收件箱，或您的发货内容不含 2FA 密钥且未触发两步验证，可直接跳过第二至四步）：</p>
         <ol>
           <li><span class="tag-bad">不要在此框填 2FA 码</span> 直接点击下方蓝字「<strong>试试其他方式</strong>」（英文为 <code>Try another way</code>，部分版本叫「试试其他方法」）；</li>
           <li><span class="tag-good">必选这一项</span> 在「两步验证」选择列表中，点击「<strong>从 Google 身份验证器应用获取验证码</strong>」（Google Authenticator）。</li>
@@ -174,7 +172,7 @@
           </button>
         </div>
         <ol>
-          <li>复制发货信息中的 <strong>2FA 密钥</strong>（注意首尾不要带多余空格）；</li>
+          <li>复制发货信息中的 <strong>2FA 密钥</strong>（仅发货含 2FA 密钥且触发两步验证时使用，注意首尾不要带多余空格或横线）；</li>
           <li>打开上方 <a href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a> 将密钥粘贴进大输入框，点击蓝色「<strong>获取验证码</strong>」按钮；</li>
           <li>下方会出现每 30 秒刷新一次的 <strong>6 位动态验证码</strong>，点击复制这 6 位数字。</li>
         </ol>
