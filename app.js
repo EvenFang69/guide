@@ -57,16 +57,20 @@
 
   // 2. Click-to-zoom image lightbox
   var lightbox = document.getElementById("lightbox");
-  var lbImg = document.getElementById("lightbox-img");
+  var lbSlot = document.getElementById("lightbox-slot");
   var lbCap = document.getElementById("lightbox-cap");
   var lbClose = document.getElementById("lightbox-close");
   var lastFocused = null;
 
   function openLightbox(src, alt, caption) {
-    if (!lightbox || !lbImg) return;
+    if (!lightbox || !lbSlot) return;
     lastFocused = document.activeElement;
-    lbImg.src = src;
-    lbImg.alt = alt || caption || "";
+    lbSlot.innerHTML = "";
+    var img = document.createElement("img");
+    img.className = "lightbox-img";
+    img.src = src;
+    img.alt = alt || caption || "";
+    lbSlot.appendChild(img);
     if (lbCap) lbCap.textContent = caption || alt || "";
     lightbox.classList.add("is-open");
     lightbox.setAttribute("aria-hidden", "false");
@@ -77,7 +81,7 @@
     if (!lightbox || !lightbox.classList.contains("is-open")) return;
     lightbox.classList.remove("is-open");
     lightbox.setAttribute("aria-hidden", "true");
-    if (lbImg) lbImg.removeAttribute("src");
+    if (lbSlot) lbSlot.innerHTML = "";
     if (lastFocused && typeof lastFocused.focus === "function") {
       lastFocused.focus();
     }
