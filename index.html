@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谷歌账号及反重力登录使用教程</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="./">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>谷歌账号及反重力使用教程</span>
+      </a>
+      <nav class="mode-tabs" aria-label="教程版本切换">
+        <a class="mode-tab is-active" href="./" aria-current="page">完整版教程</a>
+        <a class="mode-tab" href="./login.html">谷歌账号登录速通</a>
+      </nav>
+    </div>
+    <div class="mobile-nav-strip" aria-label="章节快捷跳转">
+      <div class="mobile-nav-scroll">
+        <a class="mobile-pill" href="#before-login">必看红线</a>
+        <a class="mobile-pill" href="#buy-ip">1. 购买 IP</a>
+        <a class="mobile-pill" href="#download-v2rayn">2. 下载工具</a>
+        <a class="mobile-pill" href="#setup-v2rayn">3. 配置节点</a>
+        <a class="mobile-pill" href="#ping0-check">4. 检测纯净度</a>
+        <a class="mobile-pill" href="#google-login">5. 登录谷歌与 2FA</a>
+        <a class="mobile-pill" href="#antigravity-auth">6. 反重力授权与验证</a>
+        <a class="mobile-pill" href="#mobile-proxy">7. 手机端节点</a>
+        <a class="mobile-pill" href="#faq">8. 常见问题速查</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar-toc" aria-label="本页目录">
+      <p class="toc-title">教程目录</p>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#before-login">登录前必看与发货格式</a></li>
+        <li><a class="toc-link" href="#overview">操作全流程一览</a></li>
+        <li><a class="toc-link" href="#buy-ip">一、购买静态住宅 IP</a></li>
+        <li><a class="toc-link" href="#download-v2rayn">二、下载并运行 v2rayN</a></li>
+        <li><a class="toc-link" href="#setup-v2rayn">三、配置静态住宅节点</a></li>
+        <li><a class="toc-link" href="#ping0-check">四、检测 IP 纯净度</a></li>
+        <li><a class="toc-link" href="#google-login">五、登录 Google 与 2FA</a></li>
+        <li><a class="toc-link" href="#antigravity-auth">六、登录 Antigravity 客户端</a></li>
+        <li><a class="toc-link" href="#mobile-proxy">七、手机端软件配置</a></li>
+        <li><a class="toc-link" href="#faq">八、常见排查与速查表</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-hero">
+        <h1 class="doc-title">谷歌账号及反重力登录使用教程</h1>
+        <p class="doc-subtitle">从静态住宅 IP 准备、电脑与手机代理配置，到 Google 2FA 两步验证与 Antigravity 授权登录及人脸安全验证的完整操作指南。</p>
+        <div class="hero-actions">
+          <a class="btn-link primary" href="#before-login">从头按步骤操作</a>
+          <a class="btn-link" href="./login.html">已有合格 IP，仅看登录与 2FA 速通版</a>
+        </div>
+      </div>
+
+      <section class="doc-section" id="before-login">
+        <div class="callout danger">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span>登录前必看（网络与 IP 红线）</span>
+          </div>
+          <p>请尽量使用<strong>美国地区独立、稳定、纯净的静态住宅 IP</strong> 登录（如您已有合格的静态住宅 IP，无需重复购买）。<strong>严禁使用免费 IP、低价廉价 IP 或多人共享的机场节点登录该账号；也不建议使用非住宅类静态机房 / IDC 机房 IP，很容易将账号登死，登死无售后。如果不想购买 IP，请直接联系售后处理，切勿强行尝试登录。</strong></p>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>第三方 IP 渠道免责声明</span>
+          </div>
+          <p>本教程推荐的住宅 IP 平台（AiRay）并非本店运营，仅作为参考购买渠道，您也可自行选择其他服务商。涉及 IP 购买、配置异常、网络连接及售后等问题，请直接联系对应 IP 服务商客服处理，本店不负责第三方 IP 服务的售后。</p>
+        </div>
+
+        <div class="delivery-format-box">
+          <p class="delivery-format-label">发货格式与登录所需字段说明</p>
+          <div class="format-pills" aria-label="发货信息结构">
+            <span class="format-pill is-needed">邮箱</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill is-needed">密码</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill">辅助邮箱</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill is-needed">2FA 密钥</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill">RT 凭据</span>
+          </div>
+          <p class="format-note">按账号方式正常登录时，<strong>只需用到绿色标注的 3 项：邮箱、密码、2FA 密钥</strong>；其中的「辅助邮箱」和「RT 凭据」平时无需填写，自己留存备份即可。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="overview">
+        <h2>操作全流程一览</h2>
+        <p>本教程直接使用开源代理客户端 <strong>v2rayN</strong>（电脑端）挂载静态住宅 IP，无需额外安装其他浏览器。按以下 6 步操作即可完成：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>步骤</th>
+                <th>操作阶段</th>
+                <th>核心动作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第 1 步</td>
+                <td>准备静态住宅 IP</td>
+                <td>注册并购买独享静态住宅 IP，复制中转代理或打开配置二维码</td>
+              </tr>
+              <tr>
+                <td>第 2 步</td>
+                <td>下载并打开 v2rayN</td>
+                <td>点击下方直链下载 Windows 便携版，解压到纯英文目录运行</td>
+              </tr>
+              <tr>
+                <td>第 3 步</td>
+                <td>配置节点并开启代理</td>
+                <td>通过扫码或手动添加 <code>[SOCKS]</code> 导入节点，设为活动并开启系统代理</td>
+              </tr>
+              <tr>
+                <td>第 4 步</td>
+                <td>检测 IP 纯净度</td>
+                <td>打开 <code>ping0.cc</code> 确认显示家庭宽带 IP、低风控、AI 适用</td>
+              </tr>
+              <tr>
+                <td>第 5 步</td>
+                <td>登录 Google 账号</td>
+                <td>输入邮箱与密码，切至 Google 身份验证器并用 2FA 网址取 6 位码完成登录</td>
+              </tr>
+              <tr>
+                <td>第 6 步</td>
+                <td>登录 Antigravity</td>
+                <td>在客户端点击 Google 登录授权；如遇人脸验证按指引切第二项手机扫码</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="buy-ip">
+        <h2>一、购买静态住宅 IP 并查看节点信息（AiRay 示例）</h2>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">住宅 IP 推荐注册地址</span>
+            <a class="link-card-url" href="https://airayip.com/zh/register?invitecode=2718382" target="_blank" rel="noopener noreferrer">https://airayip.com/zh/register?invitecode=2718382</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://airayip.com/zh/register?invitecode=2718382">
+            <span class="copy-label">复制网址</span>
+          </button>
+        </div>
+
+        <h3>1. 注册账号</h3>
+        <p>打开上方链接，输入常用邮箱、验证码并设置密码，点击底部「<strong>注册</strong>」即可。</p>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 AiRay 注册页面标注图">
+            <img src="./images/01_airay_register.webp" alt="AiRay 账号注册页面标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">AiRay 账号注册页面操作标注</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>2. 购买独享静态住宅 IP</h3>
+        <p>登录后在左侧栏点击「<strong>代理购买</strong>」，上方选择「<strong>静态住宅</strong>」→「<strong>独享</strong>」→ 目标地区（例如「美洲」），再选择合适时长（如 30 天）与对应线路（如「美洲-美国-AI优化线路」）完成下单。</p>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 AiRay 购买静态住宅 IP 标注图">
+            <img src="./images/02_airay_purchase.webp" alt="AiRay 购买独享静态住宅 IP" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">选择静态住宅与独享美国线路下单</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>3. 获取中转代理（复制字符串或打开二维码）</h3>
+        <p>购买成功后，在左侧进入「<strong>静态代理列表</strong>」，核对地区与类型为「<strong>独享IP</strong>」：</p>
+        <ul>
+          <li><strong>方式一（复制文本，适合手动填入 v2rayN）</strong>：点击「<strong>中转代理</strong>」列右侧的复制图标，复制出的内容格式为 <code>地址:端口:用户名:密码</code>（用冒号分成 4 段）；</li>
+          <li><strong>方式二（生成二维码，适合电脑扫码或手机端导入）</strong>：点击「<strong>中转代理配置</strong>」列下的「<strong>配置</strong>」按钮，在弹出的二维码窗口中：
+            <ul>
+              <li>电脑端 <code>v2rayN</code> 与安卓手机切到「<strong>V2Ray</strong>」标签；</li>
+              <li>苹果手机切到「<strong>Shadowrocket</strong>」标签。</li>
+            </ul>
+          </li>
+        </ul>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看静态代理列表标注图">
+            <img src="./images/03_airay_copy_proxy.webp" alt="AiRay 静态代理列表复制中转代理与配置入口" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">静态代理列表：复制中转代理字符串或点「配置」</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看中转代理二维码弹窗标注图">
+            <img src="./images/03b_airay_proxy_modal.webp" alt="AiRay 中转代理配置二维码弹窗" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">中转代理配置弹窗：切换 V2Ray 或 Shadowrocket 标签扫码</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="download-v2rayn">
+        <h2>二、下载并运行 v2rayN（电脑端安装包）</h2>
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Windows 电脑免翻墙直链下载（推荐）</span>
+          </div>
+          <p>点击下方任意一条直链即可直接下载最新版官方原版安装包（无需登录、无需科学上网，下载速度慢时切换备用通道）。</p>
+        </div>
+
+        <div class="download-list">
+          <div class="download-item">
+            <div class="download-meta">
+              <span class="download-title">v2rayN-windows-64-v7.25.6.zip（主下载直链 · 161MB）</span>
+              <span class="download-desc">国内高速加速通道，Windows 电脑点这里直接下载</span>
+            </div>
+            <div class="download-actions">
+              <a class="dl-btn" href="https://ghfast.top/https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip" target="_blank" rel="noopener noreferrer">主通道下载</a>
+              <a class="dl-btn secondary" href="https://gh-proxy.com/https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip" target="_blank" rel="noopener noreferrer">备用通道</a>
+              <a class="dl-btn secondary" href="https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip" target="_blank" rel="noopener noreferrer">GitHub 原版</a>
+            </div>
+          </div>
+        </div>
+
+        <ol>
+          <li><strong>Windows 电脑安装方法</strong>：
+            <ul>
+              <li>下载上方 <code>v2rayN-windows-64-v7.25.6.zip</code> 后，<strong>右键全部解压缩到一个纯英文路径文件夹</strong>（例如 <code>D:\v2rayN</code>，<strong>切勿直接放在压缩包内双击运行，也避免路径带中文</strong>）；</li>
+              <li>进入解压后的文件夹，找到 <code>v2rayN.exe</code> 双击运行（如果 Windows Defender 弹出安全提示，点击「更多信息」→「仍要运行」即可）。</li>
+            </ul>
+          </li>
+          <li><strong>苹果 Mac 电脑或官方发布页备用下载</strong>：
+            <ul>
+              <li>如需下载其他系统版本（例如 macOS Apple Silicon 芯片选 <code>v2rayN-macos-arm64.dmg</code>、Intel 芯片选 <code>v2rayN-macos-64.dmg</code>），可前往官方 GitHub 发布页：<a href="https://github.com/2dust/v2rayN/releases/latest" target="_blank" rel="noopener noreferrer">https://github.com/2dust/v2rayN/releases/latest</a></li>
+            </ul>
+          </li>
+        </ol>
+
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 v2rayN 官方发布页版本选择图">
+            <img src="./images/04_v2rayn_releases.webp" alt="v2rayN 官方发布页版本选择说明" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">v2rayN 官方发布页系统版本对照说明</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="setup-v2rayn">
+        <h2>三、在 v2rayN 中配置静态住宅 IP 节点</h2>
+        <p>打开 v2rayN 后，用以下任意一种方式把刚刚购买的静态住宅 IP 添加进去（推荐先试方式 A 扫码，1 秒导入）：</p>
+
+        <h3>方式 A：二维码一键导入（最省事）</h3>
+        <ol>
+          <li>先在浏览器打开 AiRay 后台「<strong>中转代理配置 → 配置</strong>」，切换到「<strong>V2Ray</strong>」二维码画面并保持显示在屏幕上；</li>
+          <li><strong>右键点击电脑右下角任务栏托盘中的 v2rayN 图标</strong> → 选择 <code>扫描屏幕上的二维码</code>（也可以先将二维码截图保存，在主界面点击顶部菜单栏 <code>配置项</code> → <code>扫描图片中的二维码</code>）；</li>
+          <li>软件会自动识别二维码并把节点添加到列表中。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 v2rayN 菜单入口标注图">
+            <img src="./images/05a_v2rayn_menu.webp" alt="v2rayN 顶部配置项菜单入口标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">v2rayN 菜单入口：扫码导入或添加 [SOCKS]</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>方式 B：手动填写 <code>[SOCKS]</code> 节点（最稳妥）</h3>
+        <ol>
+          <li>点击 <code>v2rayN</code> 顶部菜单栏 <code>配置项</code> → <code>添加 [SOCKS]</code>；</li>
+          <li>将 AiRay 复制出来的 <code>地址:端口:用户名:密码</code> 按冒号拆成 4 段，对应填入配置框：</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>v2rayN 界面字段名</th>
+                <th>填写内容说明</th>
+                <th>示例参考</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>别名 (remarks)</strong></td>
+                <td>自己好记的名字即可</td>
+                <td><code>美国静态住宅IP</code></td>
+              </tr>
+              <tr>
+                <td><strong>地址 (address)</strong></td>
+                <td>第 1 段：服务器地址或域名</td>
+                <td><code>direct.airayip.com</code>（按实际填）</td>
+              </tr>
+              <tr>
+                <td><strong>端口 (port)</strong></td>
+                <td>第 2 段：纯数字端口号</td>
+                <td><code>8001</code>（按实际填）</td>
+              </tr>
+              <tr>
+                <td><strong>用户名 (可选)</strong></td>
+                <td>第 3 段：代理账号用户名</td>
+                <td>填写实际用户名</td>
+              </tr>
+              <tr>
+                <td><strong>密码 (可选)</strong></td>
+                <td>第 4 段：代理账号密码</td>
+                <td>填写实际密码</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ol start="3">
+          <li>核对无误后点击右下角 <code>确定</code> 保存。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 v2rayN 添加 SOCKS 节点填写图">
+            <img src="./images/05_v2rayn_add_socks.webp" alt="v2rayN 手动添加 SOCKS 节点填写标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">按冒号拆成 4 段填入 [SOCKS] 表单并保存</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>开启节点与系统代理（关键必做）</h3>
+        <ol>
+          <li>在 <code>v2rayN</code> 主界面的节点列表中，右键点击刚刚导入的节点，选择 <code>设为活动</code>（或鼠标点中该行后按一下键盘 <code>Enter</code> 回车键）；</li>
+          <li>建议顺手右键该节点，点击 <code>测试真连接延迟 (多选)</code>（快捷键 <code>Ctrl+R</code>），列表右侧出现绿色或数字延迟即表示线路已通；</li>
+          <li>查看 <code>v2rayN</code> 窗口<strong>最底部状态栏</strong>：
+            <ul>
+              <li>将 <code>系统代理</code> 改为 <code>自动配置系统代理</code>（开启后桌面右下角托盘里的 v2rayN 图标会变成红色）；</li>
+              <li>将 <code>路由</code> 选为 <code>全局 (Global)</code>（建议登录 Google 与 Antigravity 时先选全局，确保全部流量都走静态住宅 IP）。</li>
+            </ul>
+          </li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 v2rayN 设为活动节点并开启代理图">
+            <img src="./images/06_v2rayn_enable_proxy.webp" alt="v2rayN 设为活动节点并开启系统代理与 Tun 标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">设为活动节点，开启「自动配置系统代理」与「全局 / Tun」</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>登录 Antigravity 客户端必看（建议开启 Tun 模式）</span>
+          </div>
+          <p>部分桌面客户端不走普通系统代理。如果后续发现 Antigravity 一直转圈或提示地区受限，请先退出 v2rayN，<strong>右键 <code>v2rayN.exe</code> 选择「以管理员身份运行」</strong>，再打开窗口底部的 <code>启用 Tun</code> 开关，即可让整台电脑的所有软件流量强制走静态住宅 IP。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="ping0-check">
+        <h2>四、检测 IP 纯净度（ping0.cc）</h2>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">IP 纯净度检测网站</span>
+            <a class="link-card-url" href="https://ping0.cc" target="_blank" rel="noopener noreferrer">https://ping0.cc</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://ping0.cc">
+            <span class="copy-label">复制网址</span>
+          </button>
+        </div>
+
+        <p>保持 v2rayN 已连接状态，打开电脑浏览器（Chrome / Edge 等）访问上方网址，重点确认以下 5 项：</p>
+        <ol>
+          <li><strong>IP 位置</strong>：尽量使用<strong>美国</strong>地区 IP 代理登录；</li>
+          <li><strong>IP 类型</strong>：显示为「<strong>家庭宽带 IP</strong>」；</li>
+          <li><strong>风控值</strong>：绿色「<strong>纯净</strong>」（百分比越低越稳定）；</li>
+          <li><strong>原生 IP 与共享人数</strong>：建议显示「<strong>原生 IP</strong>」，共享人数越少越好；</li>
+          <li><strong>适用场景</strong>：「<strong>AI 应用</strong>」下方显示绿色「<strong>适合</strong>」。</li>
+        </ol>
+
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 ping0.cc 纯净度检测图">
+            <img src="./images/07_ping0_check.webp" alt="ping0.cc IP 纯净度检测结果参考" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">ping0.cc 检测结果对照（需家庭宽带 IP + 纯净 + AI 应用适合）</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="callout danger">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <span>不合格 IP 请勿使用（登死无售后）</span>
+          </div>
+          <p>如果检测出来是<strong>机房 IP（IDC 机房 / 普通静态机房 IP）</strong>，或纯净度很低、<strong>风控值在 30%、40% 及以上</strong>，<strong>请不要用来登录账号</strong>，更换合格的美国静态住宅 IP 后再使用。严禁使用免费 IP、低价廉价 IP 尝试登录，很容易将账号登死，<strong>登死无售后</strong>。如果不想购买 IP，请直接联系售后。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="google-login">
+        <h2>五、在浏览器中登录 Google 账号（含 2FA 完整图解）</h2>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">Google 账号登录地址</span>
+            <a class="link-card-url" href="https://accounts.google.com" target="_blank" rel="noopener noreferrer">https://accounts.google.com</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://accounts.google.com">
+            <span class="copy-label">复制网址</span>
+          </button>
+        </div>
+
+        <h3>1. 输入发货信息中的邮箱与密码</h3>
+        <p>确认第四章 <code>ping0.cc</code> 检测结果正常后，在同一个电脑浏览器中访问上方登录地址：</p>
+        <ol>
+          <li>对照发货信息（<code>邮箱—密码—辅助邮箱—2FA密钥—RT凭据</code>），先输入<strong>邮箱账号</strong>，点击「<strong>下一步</strong>」；</li>
+          <li>接着输入<strong>密码</strong>，再次点击「<strong>下一步</strong>」。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 Google 登录页面标注图">
+            <img src="./images/08_google_signin.webp" alt="Google 账号登录页面操作标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">输入邮箱并点下一步填写密码</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>2. 切换至「从 Google 身份验证器应用获取验证码」（重点必看）</h3>
+        <p>输入密码后，如果出现「获取验证码以进行登录（提示在新窗口前往 g.co/...）」或通行密钥 / 旧设备确认界面，<strong>不要在该输入框直接填 2FA 验证码</strong>，按以下两步切换：</p>
+        <ol>
+          <li><span class="tag-bad">不要填码</span> 点击输入框下方蓝字「<strong>试试其他方式</strong>」（英文为 <code>Try another way</code>；部分界面显示「试试其他方法」或「换一个方式试试」）；</li>
+          <li><span class="tag-good">必选此项</span> 在弹出的列表里，点击选择「<strong>从 Google 身份验证器应用获取验证码</strong>」（Google Authenticator）。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 Google 切换至身份验证器指引图">
+            <img src="./images/08c_google_switch_2fa.webp" alt="Google 切换至从 Google 身份验证器应用获取验证码标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">别在 g.co 提示框填码，先点「试试其他方式」→ 选「从 Google 身份验证器应用获取验证码」</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>3. 通过 2FA 网站获取 6 位动态验证码</h3>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">2FA 在线取码网址（主用）</span>
+            <a class="link-card-url" href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://2fa.fun/">
+            <span class="copy-label">复制网址</span>
+          </button>
+        </div>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">2FA 备用网址（主站打不开时使用）</span>
+            <a class="link-card-url" href="https://2fa.moe/" target="_blank" rel="noopener noreferrer">https://2fa.moe/</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://2fa.moe/">
+            <span class="copy-label">复制备用</span>
+          </button>
+        </div>
+
+        <ol>
+          <li>复制发货信息中的 <strong>2FA 密钥</strong>（字母数字组合，注意不要带多余空格或横线）；</li>
+          <li>打开 <a href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a> 将密钥粘贴进输入框，点击「<strong>获取验证码</strong>」；</li>
+          <li>下方会立即生成 <strong>6 位动态验证码</strong>（每 30 秒刷新一次，趁倒计时充足时复制这 6 位数字）。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 2fa.fun 取码操作图">
+            <img src="./images/08b_2fa_fun.webp" alt="2fa.fun 网页提取 6 位动态验证码操作标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">在 2fa.fun 粘贴 2FA 密钥，点击「获取验证码」提取 6 位数字</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <h3>4. 回到谷歌页面粘贴 6 位验证码完成登录</h3>
+        <p>切回刚刚的谷歌验证页面（出现 <code>Google 身份验证器 / Google Authenticator</code> 提示与 <code>输入验证码 / Enter code</code> 框），在 <strong>30 秒有效期内</strong>将复制好的 6 位数字粘贴填入，点击蓝色按钮「<strong>下一步 / Next</strong>」即可登录成功。</p>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看填入 6 位验证码完成登录图">
+            <img src="./images/08d_google_enter_2fa.webp" alt="将 6 位动态验证码填入 Google 验证框并点击下一步" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">30 秒内填入 6 位动态验证码并点 Next / 下一步完成登录</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>关于官方安全验证</span>
+          </div>
+          <p>登录过程中如遇到<strong>手机扫码验证</strong>或 <strong>YouTube 安全验证</strong>等官方弹窗，请直接按照 Google 官方页面提示完成验证即可，属于正常安全流程。</p>
+        </div>
+
+        <h3>登录常见弹窗与避坑技巧</h3>
+        <ul>
+          <li><strong>登录后弹出英文 <code>Not now</code> 或中文「以后再说」引导页</strong>：属于 Google 常规通行密钥（Passkey）或补充资料引导弹窗，<strong>切勿点击蓝色确认绑定按钮</strong>，直接点击左下角 <code>Not now</code>（中文点「<strong>以后再说</strong>」）跳过即可正常进入账号。</li>
+          <li><strong>触发手机号短信验证（国内 <code>+86</code> 快捷填法）</strong>：无需在左侧国旗列表里翻找中国区号，<strong>直接在电话号码输入框最前面手动输入 <code>+86</code> 紧接您的中国大陆手机号</strong>（例如 <code>+8613800138000</code>），系统会自动识别 +86 区号并发送短信验证码。若提示“此电话号码无法用于验证”，换一个近期未频繁验证过 Google 的手机号或确认节点纯净度后重试。</li>
+          <li><strong>登录过程提示「出了点问题 / Something went wrong」</strong>：多为当前代理节点网络瞬时波动（<strong>不是账号被封</strong>），先点击页面按钮重试一次；若仍报错，彻底关闭当前登录页面或开无痕窗口，确认 <code>v2rayN</code> 测速正常后重新登录一次即可。</li>
+          <li><strong>新设备 7 天安全保护期（防封必看）</strong>：新设备首次登录成功后的 <strong>前 7 天内</strong>，请先正常使用账号功能，<strong>切勿立即修改密码、辅助邮箱或 2FA 验证设置</strong>；在固定设备与稳定静态住宅 IP 下保持登录使用满 <strong>7 天</strong>后，保护期会自动解除，届时再按需修改。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="antigravity-auth">
+        <h2>六、登录 Antigravity 客户端（授权流程与人脸验证）</h2>
+        <ol>
+          <li>确认 <code>v2rayN</code> 已开启 <code>自动配置系统代理</code>（推荐同时开启 <code>全局</code> 路由与 <code>启用 Tun</code>）；</li>
+          <li>打开 Antigravity 客户端，点击主按钮 <code>Continue with Google</code>；</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 Antigravity 发起登录图">
+            <img src="./images/10_antigravity_login.webp" alt="Antigravity 客户端发起 Google 登录" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">打开客户端点击 Continue with Google 发起授权</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <ol start="3">
+          <li>此时电脑默认浏览器会自动打开 Google 授权页。如果浏览器未自动弹出，可回到客户端点击下方的 <code>Copy sign-in link</code> 复制授权链接，手动粘贴到已登录 Google 账号的浏览器地址栏回车访问；</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看复制授权链接按钮图">
+            <img src="./images/11_antigravity_auth_link.webp" alt="Antigravity 复制授权链接按钮" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">浏览器未弹出时可点 Copy sign-in link 手动复制到已登录浏览器</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <ol start="4">
+          <li>在浏览器弹出的授权页中选择您刚登录好的 Google 账号，并在下一步页面点击「<strong>继续 / Continue</strong>」确认授权，页面提示成功后即可自动回到 Antigravity 客户端开始使用。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看浏览器选择账号授权图">
+            <img src="./images/12_bitbrowser_oauth.webp" alt="在浏览器中选择已登录的 Google 账号完成授权" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">选择刚刚登录成功的 Google 账号点击继续完成授权</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>授权回调提醒</span>
+          </div>
+          <p>从 Antigravity 跳转浏览器授权并自动跳回客户端的全程，请保持 <code>v2rayN</code>（自动配置系统代理 + 全局 + 启用 Tun）处于开启状态；若网页授权过程中再次弹出谷歌两步验证，同样点左下角「<strong>试试其他方式</strong>」→ 选「<strong>Google 身份验证器</strong>」→ 用 <a href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a> 提取 6 位验证码填入即可。</p>
+        </div>
+
+        <h3 id="selfie-verify">遇到「Verify your info to continue」验证页面怎么过（重点必看）</h3>
+        <div class="callout warn">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span>切勿选第一个选项，务必先让手机挂好同一个 IP 再扫码</span>
+          </div>
+          <p>登录反重力时弹出该页面，必须选第 2 项手机自拍人脸验证，且手机端代理节点必须与电脑端<strong>完全一致</strong>。</p>
+        </div>
+        <ol>
+          <li>登录反重力（Antigravity）时如弹出 <strong><code>Verify your info to continue</code></strong> 验证页面，<span class="tag-bad">千万不要选第一个</span> <code>Scan QR code</code>；</li>
+          <li><span class="tag-good">一定要选第二个</span> <code>Take a selfie with your phone</code>（手机自拍人脸验证）；</li>
+          <li>扫码前，<strong>手机端必须先挂载与电脑完全相同的静态住宅 IP 节点</strong>（同一个代理 / VPN IP，手机配置方法见下方<a href="#mobile-proxy">第七章</a>：iPhone 用 Shadowrocket 小火箭，安卓用 v2rayNG）；</li>
+          <li>手机挂好同一个节点后，用手机扫码并按页面提示完成人脸自拍视频验证；</li>
+          <li>验证通过后，<strong>回到电脑重新登录一次 Antigravity 客户端</strong>（重新点击 <code>Continue with Google</code> 完成授权）即可正常进入使用。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 Verify your info to continue 人脸验证选择标注图">
+            <img src="./images/12b_antigravity_verify_selfie.webp" alt="Antigravity 登录遇到 Verify your info to continue 验证页面操作标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">切勿选第一个 Scan QR code，必选第二个并让手机挂同一 IP 节点扫码过人脸</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="mobile-proxy">
+        <h2>七、手机端用什么软件挂这个静态住宅 IP</h2>
+        <p>如果需要在手机上使用同一个静态住宅 IP（例如上面第 6 章的人脸扫码验证），按手机系统选择以下对应软件即可：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>手机系统</th>
+                <th>推荐软件</th>
+                <th>获取与配置方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>iPhone（iOS）</strong></td>
+                <td><strong>Shadowrocket（小火箭）</strong></td>
+                <td>使用非国区 Apple ID 在 App Store 下载安装（同类备选：Stash / Loon）</td>
+              </tr>
+              <tr>
+                <td><strong>安卓手机（Android）</strong></td>
+                <td><strong>v2rayNG</strong></td>
+                <td>免费开源，与电脑端 v2rayN 同作者，支持下方直接免翻墙下载安装</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1. iPhone（Shadowrocket）配置方法</h3>
+        <ol>
+          <li>在电脑打开 AiRay「<strong>静态代理列表</strong> → <strong>中转代理配置</strong> → <strong>配置</strong>」，停留在默认的「<strong>Shadowrocket</strong>」二维码界面；</li>
+          <li>打开手机上的 Shadowrocket，点击左上角「<strong>扫一扫</strong>」扫描屏幕二维码即可直接导入（若需手动添加：点右上角 <code>+</code> → 类型选 <code>Socks5</code> → 依次填入服务器地址、端口、用户、密码后保存）；</li>
+          <li>在首页将「<strong>全局路由</strong>」选为 <code>代理</code>（或按需分流），打开顶部总开关允许添加 VPN 配置即可使用。</li>
+        </ol>
+
+        <h3>2. 安卓手机（v2rayNG）下载与配置方法</h3>
+        <div class="download-list">
+          <div class="download-item">
+            <div class="download-meta">
+              <span class="download-title">v2rayNG_2.3.15_arm64-v8a.apk（安卓端 · 31MB）</span>
+              <span class="download-desc">免翻墙直接下载，适合绝大多数近几年的安卓手机</span>
+            </div>
+            <div class="download-actions">
+              <a class="dl-btn" href="https://ghfast.top/https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk" target="_blank" rel="noopener noreferrer">主通道下载 APK</a>
+              <a class="dl-btn secondary" href="https://gh-proxy.com/https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk" target="_blank" rel="noopener noreferrer">备用通道</a>
+              <a class="dl-btn secondary" href="https://github.com/2dust/v2rayNG/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 发布页</a>
+            </div>
+          </div>
+        </div>
+        <ol>
+          <li>下载安装并打开 <strong>v2rayNG</strong>；</li>
+          <li>点击右上角 <code>+</code> 号：
+            <ul>
+              <li><strong>扫码导入</strong>：选择「<strong>扫描二维码</strong>」，扫描 AiRay 后台切到「<strong>V2Ray</strong>」标签页后的二维码；</li>
+              <li><strong>手动填写</strong>：选择「<strong>手动输入 [Socks]</strong>」，依次填入别名、服务器地址、端口、用户名、密码后点击右上角 <code>✓</code> 保存；</li>
+            </ul>
+          </li>
+          <li>在列表中点选刚添加的节点，点击右下角圆形 <code>V</code> 启动图标即可连接；</li>
+          <li>用手机浏览器打开 <code>https://ping0.cc</code>，确认显示的 IP 归属地与「家庭宽带 IP」正常，且与电脑当前出口一致即可。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section" id="faq">
+        <h2>八、稳定使用提醒与常见问题排查</h2>
+        <div class="callout danger">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>保持稳定网络环境</span>
+          </div>
+          <p>日常使用期间请尽量保持固定设备、固定静态住宅 IP 与稳定网络环境，<strong>避免频繁切换设备、更换 IP 或跨地区登录</strong>，否则容易触发账号二次验证或风控限制。请注意，即使是静态住宅 IP，也无法保证 100% 完全避免平台安全验证。</p>
+        </div>
+
+        <h3>常见问题自助排查</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>常见情况</th>
+                <th>可能原因</th>
+                <th>建议处理方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>v2rayN</code> 测速失败或无网络</td>
+                <td>节点地址/端口/账密填写有误或路径含中文</td>
+                <td>核对 4 段信息无多余空格；确保解压在纯英文路径；重测真连接延迟</td>
+              </tr>
+              <tr>
+                <td>电脑浏览器能上外网，但 <code>ping0.cc</code> 仍是本地 IP</td>
+                <td>未设为活动节点或未开「自动配置系统代理」</td>
+                <td>右键节点「设为活动」，底部系统代理改「自动配置系统代理」，路由改「全局」</td>
+              </tr>
+              <tr>
+                <td>Google 提示手机扫码或 YouTube 验证</td>
+                <td>正常风控校验或新环境首次登录</td>
+                <td>按照 Google 官方页面提示完成对应验证即可</td>
+              </tr>
+              <tr>
+                <td>Antigravity 点登录后一直转圈或提示地区不可用</td>
+                <td>客户端未走系统代理</td>
+                <td>退出 v2rayN，右键「以管理员身份运行」，开启底部「启用 Tun」与「全局」重试</td>
+              </tr>
+              <tr>
+                <td>授权页已点继续但客户端未反应</td>
+                <td>授权链接已过期或客户端未打开</td>
+                <td>保持 Antigravity 客户端开启，重新点 <code>Copy sign-in link</code> 在浏览器打开一次</td>
+              </tr>
+              <tr>
+                <td>安卓手机无法安装 APK</td>
+                <td>系统限制未知来源安装包</td>
+                <td>在手机系统设置中允许浏览器/文件管理「安装未知应用」后重试</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Google 登录与 2FA 高频问题速查表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>常见情况</th>
+                <th>可能原因</th>
+                <th>建议处理方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>弹出 <code>g.co</code> 输入框 / 通行密钥 / 提示无法验证</td>
+                <td>默认弹出其他设备确认或通行密钥</td>
+                <td>不要直接填 2FA 码，点左下角「试试其他方式 / 试试其他方法」→ 选「从 Google 身份验证器应用获取验证码」→ 用 <code>https://2fa.fun/</code>（备用 <code>2fa.moe</code>）取 6 位码在 30 秒内填入</td>
+              </tr>
+              <tr>
+                <td>登录后弹出英文 <code>Not now</code> 或中文「以后再说」</td>
+                <td>常规通行密钥或安全引导弹窗</td>
+                <td>切勿点蓝色确认绑定，直接点左下角 <code>Not now</code> 或「以后再说」跳过即可</td>
+              </tr>
+              <tr>
+                <td>登录触发电话号码短信验证</td>
+                <td>新环境常规手机辅助校验</td>
+                <td>无需下拉找国旗，直接在号码框填 <code>+86</code> 加中国手机号（如 <code>+8613800138000</code>）；报错则换近期未绑谷歌的手机号</td>
+              </tr>
+              <tr>
+                <td>提示「出了点问题 / Something went wrong」</td>
+                <td>代理节点瞬时波动（非封号）</td>
+                <td>先点重试；仍报错则关闭页面或开无痕窗口，核对 <code>v2rayN</code> 测速正常后重新登录</td>
+              </tr>
+              <tr>
+                <td>新设备刚登录无法修改密码 / 辅邮 / 2FA</td>
+                <td>Google 官方新设备 7 天安全保护期</td>
+                <td>属正常防盗号保护，固定设备与稳定 IP 正常使用满 7 天后自动解除，切勿频繁强行修改</td>
+              </tr>
+              <tr>
+                <td>登录反重力弹出 <code>Verify your info to continue</code> 验证</td>
+                <td>Google 触发人机 / 身份安全核验</td>
+                <td>切勿选第一个 <code>Scan QR code</code>，必选第二个 <code>Take a selfie with your phone</code>；手机先挂与电脑完全相同的静态住宅 IP 节点扫码过人脸，通过后回到电脑重新登录客户端</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>客服咨询说明</span>
+          </div>
+          <p>由于客服咨询量较大，请您优先对照本教程分步操作与排查。如仍无法解决，请携带<strong>完整报错截图</strong>（包含操作页面与提示文字）联系客服处理。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    谷歌账号及反重力操作指南（桌面端与手机端通用 · 无需登录即可阅读）
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="图片放大预览">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图预览">×</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

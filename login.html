@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谷歌账号登录教程</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="./">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>谷歌账号及反重力使用教程</span>
+      </a>
+      <nav class="mode-tabs" aria-label="教程版本切换">
+        <a class="mode-tab" href="./">完整版教程</a>
+        <a class="mode-tab is-active" href="./login.html" aria-current="page">谷歌账号登录速通</a>
+      </nav>
+    </div>
+    <div class="mobile-nav-strip" aria-label="步骤快捷跳转">
+      <div class="mobile-nav-scroll">
+        <a class="mobile-pill" href="#format">发货格式</a>
+        <a class="mobile-pill" href="#step-1">1. 输入账密</a>
+        <a class="mobile-pill" href="#step-2">2. 切验证器</a>
+        <a class="mobile-pill" href="#step-3">3. 2FA 取码</a>
+        <a class="mobile-pill" href="#step-4">4. 填码登录</a>
+        <a class="mobile-pill" href="#step-5">5. 反重力人脸验证</a>
+        <a class="mobile-pill" href="#step-6">6. 避坑与速查表</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar-toc" aria-label="本页目录">
+      <p class="toc-title">速通目录</p>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#format">网络要求与发货格式</a></li>
+        <li><a class="toc-link" href="#step-1">一、输入邮箱与密码</a></li>
+        <li><a class="toc-link" href="#step-2">二、切换 Google 身份验证器</a></li>
+        <li><a class="toc-link" href="#step-3">三、2fa.fun 提取 6 位码</a></li>
+        <li><a class="toc-link" href="#step-4">四、粘贴 6 位码完成登录</a></li>
+        <li><a class="toc-link" href="#step-5">五、反重力触发人脸验证</a></li>
+        <li><a class="toc-link" href="#step-6">六、避坑提醒与速查表</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-hero">
+        <h1 class="doc-title">谷歌账号登录教程（2FA 速通版）</h1>
+        <p class="doc-subtitle">适合已有合格美国静态住宅 IP 的用户，快速完成账号密码输入、Google 身份验证器切换、2FA 网页取码与反重力安全验证。</p>
+        <div class="hero-actions">
+          <a class="btn-link primary" href="#format">直接开始登录</a>
+          <a class="btn-link" href="./">需要购买静态住宅 IP / 配置代理点这里看完整版</a>
+        </div>
+      </div>
+
+      <section class="doc-section" id="format">
+        <div class="callout danger">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span>登录前必看（网络与 IP 红线）</span>
+          </div>
+          <p>请使用<strong>美国独立静态住宅 IP</strong>（先用 <a href="https://ping0.cc" target="_blank" rel="noopener noreferrer">https://ping0.cc</a> 测为家庭宽带 IP 且纯净低风控）登录。<strong>严禁使用免费 IP、低价廉价 IP、多人共享机场或机房 / IDC IP，登死无售后。如果不想购买 IP，请直接联系售后处理，切勿强行尝试登录。</strong>不会买 IP 或配置电脑代理的，请先看 <a href="./">完整版教程（第 1–4 章）</a>。</p>
+        </div>
+
+        <div class="delivery-format-box">
+          <p class="delivery-format-label">发货格式与登录所需字段</p>
+          <div class="format-pills" aria-label="发货信息字段">
+            <span class="format-pill is-needed">邮箱</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill is-needed">密码</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill">辅助邮箱</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill is-needed">2FA 密钥</span>
+            <span class="format-sep">—</span>
+            <span class="format-pill">RT 凭据</span>
+          </div>
+          <p class="format-note">账号方式登录<strong>只需用到绿色标注的 3 项：邮箱、密码、2FA 密钥</strong>。辅助邮箱与 RT 凭据登录过程不需要填写，自行保存备份即可。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="step-1">
+        <h2>第一步：访问谷歌登录页输入邮箱与密码</h2>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">Google 官方登录地址</span>
+            <a class="link-card-url" href="https://accounts.google.com" target="_blank" rel="noopener noreferrer">https://accounts.google.com</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://accounts.google.com">
+            <span class="copy-label">复制网址</span>
+          </button>
+        </div>
+        <ol>
+          <li>确认代理已开启且网络通畅后，打开浏览器访问 <code>accounts.google.com</code>（或直接访问 <code>gmail.com</code> 自动跳转登录页）；</li>
+          <li>复制发货信息第 1 段的<strong>邮箱</strong>填入，点击「<strong>下一步</strong>」；</li>
+          <li>复制第 2 段的<strong>密码</strong>填入，再次点击「<strong>下一步</strong>」。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看谷歌输入邮箱密码页面">
+            <img src="./images/08_google_signin.webp" alt="谷歌账号输入邮箱与密码操作标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">输入发货信息里的邮箱，再点下一步输入密码</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="step-2">
+        <h2>第二步：切换至「Google 身份验证器」（别填错框）</h2>
+        <p>输完密码后，系统往往先弹出「获取验证码以进行登录（提示去 <code>g.co/...</code> 新窗口）」或通行密钥页面：</p>
+        <ol>
+          <li><span class="tag-bad">不要在此框填 2FA 码</span> 直接点击下方蓝字「<strong>试试其他方式</strong>」（英文为 <code>Try another way</code>，部分版本叫「试试其他方法」）；</li>
+          <li><span class="tag-good">必选这一项</span> 在「两步验证」选择列表中，点击「<strong>从 Google 身份验证器应用获取验证码</strong>」（Google Authenticator）。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看切换至 Google 身份验证器步骤图">
+            <img src="./images/08c_google_switch_2fa.webp" alt="点试试其他方式再选从 Google 身份验证器应用获取验证码" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">先点「试试其他方式」，再选「从 Google 身份验证器应用获取验证码」</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="step-3">
+        <h2>第三步：打开 https://2fa.fun/ 提取 6 位动态验证码</h2>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">2FA 在线取码网站（主用）</span>
+            <a class="link-card-url" href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://2fa.fun/">
+            <span class="copy-label">复制网址</span>
+          </button>
+        </div>
+        <div class="link-card">
+          <div class="link-card-main">
+            <span class="link-card-label">2FA 备用网址（主站打不开时换用）</span>
+            <a class="link-card-url" href="https://2fa.moe/" target="_blank" rel="noopener noreferrer">https://2fa.moe/</a>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://2fa.moe/">
+            <span class="copy-label">复制备用</span>
+          </button>
+        </div>
+        <ol>
+          <li>复制发货信息中的 <strong>2FA 密钥</strong>（注意首尾不要带多余空格）；</li>
+          <li>打开上方 <a href="https://2fa.fun/" target="_blank" rel="noopener noreferrer">https://2fa.fun/</a> 将密钥粘贴进大输入框，点击蓝色「<strong>获取验证码</strong>」按钮；</li>
+          <li>下方会出现每 30 秒刷新一次的 <strong>6 位动态验证码</strong>，点击复制这 6 位数字。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 2fa.fun 提取验证码截图">
+            <img src="./images/08b_2fa_fun.webp" alt="在 2fa.fun 粘贴 2FA 密钥并获取 6 位验证码" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">粘贴 2FA 密钥 → 点「获取验证码」→ 复制 6 位数字</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="step-4">
+        <h2>第四步：粘贴 6 位验证码并点下一步完成登录</h2>
+        <p>切回谷歌 <code>2-Step Verification / 两步验证</code> 页面（确认界面文案为 <code>Google Authenticator / Google 身份验证器</code>），在 <strong>30 秒内</strong>把刚复制的 6 位数字粘贴进输入框，点击右下角蓝色「<strong>Next / 下一步</strong>」即可登录成功进入账号。</p>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看粘贴 6 位验证码完成登录图">
+            <img src="./images/08d_google_enter_2fa.webp" alt="将 6 位验证码填入 Google 页面并点击下一步" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">在 30 秒有效期内粘贴 6 位数字并点击 Next / 下一步</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="step-5">
+        <h2>第五步：登录反重力（Antigravity）遇到人脸验证怎么过</h2>
+        <p>谷歌账号登录后，回到 Antigravity 客户端点击 <code>Continue with Google</code> 完成浏览器授权（授权全程保持代理及 Tun 开启）。如过程中遇到 <code>Verify your info to continue</code> 安全验证页，按以下步骤处理：</p>
+        <ol>
+          <li><span class="tag-bad">千万不要选第一个</span> <code>Scan QR code</code>；</li>
+          <li><span class="tag-good">必选第二个</span> <code>Take a selfie with your phone</code>（手机自拍人脸验证）；</li>
+          <li>扫码前，<strong>手机端必须先挂载与电脑完全相同的静态住宅 IP 节点</strong>（苹果小火箭 Shadowrocket / 安卓 v2rayNG 配置方法见 <a href="./#mobile-proxy">完整版教程第七章</a>）；</li>
+          <li>手机挂好同一个节点后扫码完成人脸自拍视频验证；</li>
+          <li>验证通过后，<strong>回到电脑重新登录一次 Antigravity 客户端</strong>即可正常进入使用。</li>
+        </ol>
+        <figure class="tutorial-figure">
+          <button type="button" class="figure-btn" aria-label="点击放大查看 Antigravity Verify your info 验证操作图">
+            <img src="./images/12b_antigravity_verify_selfie.webp" alt="Antigravity 登录触发 Verify your info to continue 操作标注" loading="lazy">
+          </button>
+          <figcaption>
+            <span class="cap-text">勿选第一项 Scan QR code；选第二项并让手机挂同一 IP 节点扫码过人脸后重登客户端</span>
+            <span class="zoom-hint">点击图片放大</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="doc-section" id="step-6">
+        <h2>第六步：登录避坑提醒与高频问题速查表</h2>
+        <ul>
+          <li><strong>弹出英文 <code>Not now</code> 或中文「以后再说」</strong>：属于常规通行密钥或补充信息引导弹窗，不要点蓝色确认绑定按钮，直接点左下角 <code>Not now</code> 或「以后再说」跳过。</li>
+          <li><strong>需要接收手机短信验证码</strong>：无需翻找国家列表，直接在输入框填 <code>+86</code> 紧接国内手机号（如 <code>+8613800138000</code>）。</li>
+          <li><strong>提示「出了点问题 / Something went wrong」</strong>：通常是代理节点瞬时波动（不是封号），刷新重试或换无痕窗口确认代理测速正常后再登录即可。</li>
+          <li><strong>新设备 7 天安全保护期（防封必看）</strong>：新设备首次登录成功后的 <strong>前 7 天内切勿修改密码、辅助邮箱或 2FA 验证</strong>，在固定设备与固定静态住宅 IP 下用满 7 天后保护期会自动解除。</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>常见情况</th>
+                <th>可能原因</th>
+                <th>建议处理方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>弹出 <code>g.co</code> 输入框 / 通行密钥 / 无法验证</td>
+                <td>默认走了其他设备或通行密钥验证</td>
+                <td>点左下角「试试其他方式」→ 选「从 Google 身份验证器应用获取验证码」→ 用 <code>https://2fa.fun/</code> 取 6 位码在 30 秒内填入</td>
+              </tr>
+              <tr>
+                <td>登录后弹出 <code>Not now</code> / 「以后再说」</td>
+                <td>Google 常规引导弹窗</td>
+                <td>直接点击左下角 <code>Not now</code> 或「以后再说」跳过，别点蓝色绑定</td>
+              </tr>
+              <tr>
+                <td>触发手机短信验证码</td>
+                <td>新环境常规校验</td>
+                <td>在号码框直接输入 <code>+86</code> 加中国大陆手机号（如 <code>+8613800138000</code>）</td>
+              </tr>
+              <tr>
+                <td>提示「出了点问题 / Something went wrong」</td>
+                <td>节点瞬时波动（非封号）</td>
+                <td>确认节点测速正常后点重试，或关闭登录页开无痕窗口重登</td>
+              </tr>
+              <tr>
+                <td>新设备刚登录改不了密码 / 辅邮 / 2FA</td>
+                <td>Google 7 天新设备保护期</td>
+                <td>保持同一设备与静态住宅 IP 正常使用满 7 天后自动恢复，切勿频繁强改</td>
+              </tr>
+              <tr>
+                <td>登录反重力弹出 <code>Verify your info to continue</code></td>
+                <td>触发安全自拍人脸验证</td>
+                <td>不选第 1 项 <code>Scan QR code</code>，必选第 2 项 <code>Take a selfie with your phone</code>；手机挂与电脑完全相同的静态住宅 IP 节点扫码过人脸，通过后回电脑重登客户端</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>客服咨询说明</span>
+          </div>
+          <p>由于客服咨询量较大，请您优先对照上方步骤排查。如仍无法解决，请携带<strong>完整报错截图</strong>（包含操作页面与提示文字）联系客服处理；需要从头买静态住宅 IP 和配置电脑代理的，请切到 <a href="./">完整版教程</a>。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    谷歌账号及反重力操作指南（桌面端与手机端通用 · 无需登录即可阅读）
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="图片放大预览">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭大图预览">×</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
